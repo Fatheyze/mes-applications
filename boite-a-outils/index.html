@@ -82,11 +82,12 @@ async function copy(t){try{await navigator.clipboard.writeText(t);say('Copié')}
 function match(){const w=low($('q').value).split(/\s+/).filter(Boolean),t=$('ft').value,s=$('fs').value;
  return all().filter(f=>(!cur||f.b===cur)&&(!t||f.t===t)&&(!s||stat(f.id)===s)&&(!rep||f.r)&&w.every(x=>low([f.n,f.c,f.r,f.t,f.b,f.f.join(' '),st[f.id]?.n].join(' ')).includes(x)))}
 const sel=(id,x)=>`<select id="${x}${esc(id)}" data-s="${esc(id)}" class="${stat(id)==='a'?'ok':''}" aria-label="Statut">${Object.entries(S).map(([k,v])=>`<option value="${k}"${stat(id)===k?' selected':''}>${v}</option>`).join('')}</select>`;
-const card=f=>`<article data-id="${esc(f.id)}" class="${stat(f.id)==='n'?'no':''}"><div class="m">${esc(f.t)}${f.r?' · remplace '+esc(f.r):''}${f.i?' · incomplet':''}</div><h3><button data-o="${esc(f.id)}">${esc(f.n)}</button></h3><p>${esc(f.c)}</p>${f.v?`<div class="m"><b>Prudence :</b> ${esc(f.v)}</div>`:''}${f.e?`<div class="m"><b>${esc(f.e)}</b></div>`:''}<div class="act"><button class="go" data-o="${esc(f.id)}">Quoi faire</button>${safe(f.l)?`<a class="btn" href="${esc(f.l)}" target="_blank" rel="noopener">Ouvrir</a>`:''}${sel(f.id,'c-')}</div></article>`;
+const dl=u=>/\.py$/.test(u||'')?' download':'';
+const card=f=>`<article data-id="${esc(f.id)}" class="${stat(f.id)==='n'?'no':''}"><div class="m">${esc(f.t)}${f.r?' · remplace '+esc(f.r):''}${f.i?' · incomplet':''}</div><h3><button data-o="${esc(f.id)}">${esc(f.n)}</button></h3><p>${esc(f.c)}</p>${f.v?`<div class="m"><b>Prudence :</b> ${esc(f.v)}</div>`:''}${f.e?`<div class="m"><b>${esc(f.e)}</b></div>`:''}<div class="act"><button class="go" data-o="${esc(f.id)}">Quoi faire</button>${safe(f.l)?`<a class="btn" href="${esc(f.l)}" ${dl(f.l)} target="_blank" rel="noopener">${dl(f.l)?'Télécharger':'Ouvrir'}</a>`:''}${sel(f.id,'c-')}</div></article>`;
 function nav(){const c=b=>all().filter(f=>!b||f.b===b).length;$('nav').innerHTML=[['tout',''],...B].map(([h,n])=>`<a href="#${h}"${cur===n?' aria-current="page"':''}><span>${n||'Tout voir'}</span><b>${c(n)}</b></a>`).join('')}
 function draw(){const m=match();$('nb').textContent=m.length+(m.length>1?' fiches':' fiche');
  $('list').innerHTML=B.map(([,n])=>{const g=m.filter(f=>f.b===n),a=g.filter(f=>!f.v),v=g.filter(f=>f.v);return g.length?`<section><h2>${n}</h2>${a.length?`<div class="grid">${a.map(card).join('')}</div>`:''}${v.length?`<h3 class="sub">À manier avec prudence</h3><div class="grid">${v.map(card).join('')}</div>`:''}</section>`:''}).join('')||'<section><h2>Aucune fiche</h2><p>Essaie un autre mot ou enlève un filtre.</p></section>'}
-const route=()=>{const h=location.hash.slice(1);cur=(B.find(b=>b[0]===h)||[])[1]||'';nav();draw()};
+const route=()=>{const h=location.hash.slice(1);cur=(B.find(b=>b[0]===h)||[])[1]||'';nav();draw();if(!cur&&get(h))show(h)};
 const slots=f=>f.t==='Prompt'?[...new Set([...f.c.matchAll(/\[([^\]]+)\]/g)].map(x=>x[1]))]:[];
 const fill=(f,v)=>f.c.replace(/\[([^\]]+)\]/g,(a,k)=>v[k]?.trim()||a);
 function ask(f){return `Aide-moi à utiliser cette fiche de ma boîte à outils : « ${f.n} ».\nContenu : ${f.c}\nÉtapes prévues : ${f.f.join(' ; ')}${f.i?'\nManque sur la capture : '+f.i:''}${safe(f.l)?'\nLien : '+f.l:''}\nExplique-moi pas à pas ce que je dois faire de mon côté, et ce que tu peux faire pour moi.`}
@@ -97,7 +98,7 @@ function show(id,v={}){const f=get(id);if(!f)return;open=id;draft=null;const sl=
  ${f.f.length?`<div><h4>Ce que tu fais</h4><ol>${f.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}
  ${f.cp?.length?`<div><h4>À copier</h4>${f.cp.map(x=>`<div class="cp"><code>${esc(x)}</code><button data-c="${esc(x)}">Copier</button></div>`).join('')}</div>`:''}
  ${f.i?`<p class="warn"><b>Incomplet :</b> ${esc(f.i)}</p>`:''}
- <div class="act">${safe(f.l)?`<a class="btn go" href="${esc(f.l)}" target="_blank" rel="noopener">Ouvrir le lien</a>`:''}<button data-a>Copier la demande pour Claude</button>${sel(id,'d-')}</div>${safe(f.l)?`<p class="m" style="overflow-wrap:anywhere">${esc(f.l)}</p>`:''}
+ <div class="act">${safe(f.l)?`<a class="btn go" href="${esc(f.l)}" ${dl(f.l)} target="_blank" rel="noopener">${dl(f.l)?'Télécharger le fichier':'Ouvrir le lien'}</a>`:''}<button data-a>Copier la demande pour Claude</button>${sel(id,'d-')}</div>${safe(f.l)?`<p class="m" style="overflow-wrap:anywhere">${esc(f.l)}</p>`:''}
  <label>Ma note<textarea id="note" rows="3">${esc(pend[id]?.n??st[id]?.n??'')}</textarea></label>
  ${f.mine?'<div class="act"><button data-e>Modifier</button><button data-del>Supprimer</button></div>':''}</div>
  ${im.length?`<div><h4>${im.length>1?'Les captures':'La capture'}</h4>${im.map(x=>`<img loading="lazy" src="img/${esc(x)}.jpg" alt="Capture Instagram : ${esc(f.n)}">`).join('')}</div>`:''}</div>`;
