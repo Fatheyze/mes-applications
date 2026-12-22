@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Ma boîte à outils IA</title>
+<meta name="description" content="Boîte à outils : IA, web, PC et iPhone, rangés par besoin."><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f4f4f4);--mute:light-dark(#595959,#a8a8a8);--line:light-dark(#d9d9d9,#363636);--soft:light-dark(#f3f3f3,#1b1b1b);--mint:light-dark(#b8f5d0,#b8f5d0);--on:#0c0c0c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;overflow-wrap:break-word}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:26px}h3{font-size:19px}p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--mint);color:var(--on);padding-block:28px 32px}
+header p{margin-top:8px;max-width:60ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,.btn{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+input,textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px}
+:focus-visible{outline:3px solid #1c8f56;outline-offset:2px}
+#q{margin-top:20px;min-height:54px;font-size:18px;border:2px solid #0c0c0c}
+#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+#nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:60px;padding:8px 14px;border:2px solid #0c0c0c;border-radius:8px;color:#0c0c0c;text-decoration:none;font-weight:600;line-height:1.2}
+#nav a[aria-current]{background:#0c0c0c;color:#b8f5d0}
+#nav b{font:700 20px "Space Grotesk",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:18px 6px}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#nb{color:var(--mute);margin-inline-end:auto}
+#msg{background:var(--soft);padding:10px 14px;border-radius:8px;margin-top:14px}
+section{padding-block:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:14px}
+article{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+article h3 button{all:unset;cursor:pointer;display:block;width:100%}
+article h3 button:focus-visible{outline:3px solid #1c8f56}
+article>p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.m{color:var(--mute);font-size:14px}
+.sub{margin-top:24px;font:600 16px Inter,sans-serif}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.act select{flex:1 1 120px}
+.ok{background:var(--mint);color:var(--on)}
+.no{opacity:.6}
+.warn{border:1px solid var(--ink);border-radius:8px;padding:10px 12px}
+dialog{width:min(980px,100%);max-width:100%;max-height:100dvh;height:auto;border:0;border-radius:12px;padding:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#000a}
+.d{padding:20px;display:grid;gap:16px}
+.d.two{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+.col{display:grid;gap:16px}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:start;position:sticky;top:0;background:var(--bg);padding:16px 20px;border-bottom:1px solid var(--line);z-index:1}
+.d h4{margin:0 0 6px;font:600 16px Inter,sans-serif}
+.d ol{margin:0;padding-inline-start:22px}.d li{margin-block:5px}
+.txt{white-space:pre-line;overflow-wrap:anywhere}
+.d img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;margin-bottom:10px}
+.cp{display:flex;gap:8px;align-items:center;margin-top:8px}.cp code{flex:1;background:var(--soft);padding:10px 12px;border-radius:8px;overflow-wrap:anywhere;font-size:14px}
+label{display:grid;gap:4px;font-size:15px}
+#toast{position:fixed;inset:auto 0 20px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:9;border:0}
+@media(max-width:900px){#nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#nav{grid-template-columns:repeat(2,minmax(0,1fr))}#nav a{padding:8px 10px;font-size:15px}.d.two{grid-template-columns:minmax(0,1fr)}#nb{flex-basis:100%}}
+</style></head><body>
+<header><div class="w"><h1>Ma boîte à outils IA</h1><p>Des outils et astuces repérés sur Instagram, rangé par besoin. Ouvre une fiche pour savoir quoi faire.</p>
+<input id="q" type="search" placeholder="Chercher : voix, batterie, quiz, Canva…" aria-label="Chercher dans les fiches">
+<nav id="nav" aria-label="Besoins"></nav></div></header>
+<main class="w"><p id="msg" role="status" hidden></p>
+<div class="bar"><span id="nb" aria-live="polite">Chargement des fiches…</span>
+<select id="ft" aria-label="Type de fiche"><option value="">Tous les types</option><option>Outil</option><option>Prompt</option><option>Tuto ou réglage</option><option>Mémo</option><option>Formation</option></select>
+<select id="fs" aria-label="Statut"><option value="">Tous les statuts</option><option value="t">À tester</option><option value="a">Adopté</option><option value="n">Écarté</option></select>
+<button id="fr" aria-pressed="false">Remplace un logiciel payant</button><button id="add" class="go">Ajouter une fiche</button><button id="sy">Synchroniser</button></div>
+<div id="list"></div></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+low=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),
+B=[['creer','Créer du contenu'],['apprendre','Apprendre et réviser'],['claude','Mieux utiliser Claude'],['choisir-ia','Choisir une IA'],['web-pc','Web, PC et réseau'],['proteger','Protéger mes données'],['iphone','Régler mon iPhone'],['travail','Travail et business'],['automatiser','Créer des applis et automatiser']],
+S={t:'À tester',a:'Adopté',n:'Écarté'};
+let F=[],P=[],st={},cur='',rep=false,open=null,draft=null,col=null,perso=null,loaded=false,tm={},pend={},busy={};
+const all=()=>[...P,...F],get=i=>all().find(f=>f.id===i),stat=i=>st[i]?.s||'t',safe=u=>/^https?:\/\//.test(u||'')?u:'';
+const say=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tm._);tm._=setTimeout(()=>$('toast').hidden=true,2200)};
+const warn=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+async function copy(t){try{await navigator.clipboard.writeText(t);say('Copié')}catch{say('Copie refusée : sélectionne le texte à la main')}}
+function match(){const w=low($('q').value).split(/\s+/).filter(Boolean),t=$('ft').value,s=$('fs').value;
+ return all().filter(f=>(!cur||f.b===cur)&&(!t||f.t===t)&&(!s||stat(f.id)===s)&&(!rep||f.r)&&w.every(x=>low([f.n,f.c,f.r,f.t,f.b,f.f.join(' '),st[f.id]?.n].join(' ')).includes(x)))}
+const sel=(id,x)=>`<select id="${x}${esc(id)}" data-s="${esc(id)}" class="${stat(id)==='a'?'ok':''}" aria-label="Statut">${Object.entries(S).map(([k,v])=>`<option value="${k}"${stat(id)===k?' selected':''}>${v}</option>`).join('')}</select>`;
+const card=f=>`<article data-id="${esc(f.id)}" class="${stat(f.id)==='n'?'no':''}"><div class="m">${esc(f.t)}${f.r?' · remplace '+esc(f.r):''}${f.i?' · incomplet':''}</div><h3><button data-o="${esc(f.id)}">${esc(f.n)}</button></h3><p>${esc(f.c)}</p>${f.v?`<div class="m"><b>Prudence :</b> ${esc(f.v)}</div>`:''}${f.e?`<div class="m"><b>${esc(f.e)}</b></div>`:''}<div class="act"><button class="go" data-o="${esc(f.id)}">Quoi faire</button>${safe(f.l)?`<a class="btn" href="${esc(f.l)}" target="_blank" rel="noopener">Ouvrir</a>`:''}${sel(f.id,'c-')}</div></article>`;
+function nav(){const c=b=>all().filter(f=>!b||f.b===b).length;$('nav').innerHTML=[['tout',''],...B].map(([h,n])=>`<a href="#${h}"${cur===n?' aria-current="page"':''}><span>${n||'Tout voir'}</span><b>${c(n)}</b></a>`).join('')}
+function draw(){const m=match();$('nb').textContent=m.length+(m.length>1?' fiches':' fiche');
+ $('list').innerHTML=B.map(([,n])=>{const g=m.filter(f=>f.b===n),a=g.filter(f=>!f.v),v=g.filter(f=>f.v);return g.length?`<section><h2>${n}</h2>${a.length?`<div class="grid">${a.map(card).join('')}</div>`:''}${v.length?`<h3 class="sub">À manier avec prudence</h3><div class="grid">${v.map(card).join('')}</div>`:''}</section>`:''}).join('')||'<section><h2>Aucune fiche</h2><p>Essaie un autre mot ou enlève un filtre.</p></section>'}
+const route=()=>{const h=location.hash.slice(1);cur=(B.find(b=>b[0]===h)||[])[1]||'';nav();draw()};
+const slots=f=>f.t==='Prompt'?[...new Set([...f.c.matchAll(/\[([^\]]+)\]/g)].map(x=>x[1]))]:[];
+const fill=(f,v)=>f.c.replace(/\[([^\]]+)\]/g,(a,k)=>v[k]?.trim()||a);
+function ask(f){return `Aide-moi à utiliser cette fiche de ma boîte à outils : « ${f.n} ».\nContenu : ${f.c}\nÉtapes prévues : ${f.f.join(' ; ')}${f.i?'\nManque sur la capture : '+f.i:''}${safe(f.l)?'\nLien : '+f.l:''}\nExplique-moi pas à pas ce que je dois faire de mon côté, et ce que tu peux faire pour moi.`}
+function show(id,v={}){const f=get(id);if(!f)return;open=id;draft=null;const sl=slots(f),im=(f.s||[]);
+ $('dlg').innerHTML=`<div class="top"><div><div class="m">${esc(f.b)} · ${esc(f.t)}</div><h2 id="dt">${esc(f.n)}</h2></div><button data-x>Fermer</button></div><div class="d ${im.length?'two':''}"><div class="col">
+ ${f.v?`<p class="warn"><b>Prudence :</b> ${esc(f.v)}</p>`:''}${f.e?`<p class="warn">${esc(f.e)}</p>`:''}
+ <div><h4>${f.t==='Prompt'?'Le prompt':im.length?"Ce que dit l'image":'Contenu'}</h4>${sl.length?`<div class="col">${sl.map((k,i)=>`<label>${esc(k[0].toUpperCase()+k.slice(1))}<textarea id="slot${i}" data-k="${esc(k)}" rows="1">${esc(v[k]||'')}</textarea></label>`).join('')}</div>`:''}<p class="txt" id="pt" style="margin-top:8px">${esc(fill(f,v))}</p>${f.t==='Prompt'?'<button class="go" data-p style="margin-top:10px">Copier le prompt</button>':''}</div>
+ ${f.f.length?`<div><h4>Ce que tu fais</h4><ol>${f.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}
+ ${f.cp?.length?`<div><h4>À copier</h4>${f.cp.map(x=>`<div class="cp"><code>${esc(x)}</code><button data-c="${esc(x)}">Copier</button></div>`).join('')}</div>`:''}
+ ${f.i?`<p class="warn"><b>Incomplet :</b> ${esc(f.i)}</p>`:''}
+ <div class="act">${safe(f.l)?`<a class="btn go" href="${esc(f.l)}" target="_blank" rel="noopener">Ouvrir le lien</a>`:''}<button data-a>Copier la demande pour Claude</button>${sel(id,'d-')}</div>${safe(f.l)?`<p class="m" style="overflow-wrap:anywhere">${esc(f.l)}</p>`:''}
+ <label>Ma note<textarea id="note" rows="3">${esc(pend[id]?.n??st[id]?.n??'')}</textarea></label>
+ ${f.mine?'<div class="act"><button data-e>Modifier</button><button data-del>Supprimer</button></div>':''}</div>
+ ${im.length?`<div><h4>${im.length>1?'Les captures':'La capture'}</h4>${im.map(x=>`<img loading="lazy" src="img/${esc(x)}.jpg" alt="Capture Instagram : ${esc(f.n)}">`).join('')}</div>`:''}</div>`;
+ if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function form(f={}){open=null;draft=f;$('dlg').innerHTML=`<div class="top"><h2 id="dt">${f.id?'Modifier la fiche':'Ajouter une fiche'}</h2><button data-x>Fermer</button></div><form class="d" id="ff">
+ <label>Nom<input id="fn" required maxlength="120" value="${esc(f.n)}"></label><label>Besoin<select id="fb">${B.map(b=>`<option${(f.b||cur)===b[1]?' selected':''}>${b[1]}</option>`).join('')}</select></label>
+ <label>Type<select id="fty">${['Outil','Prompt','Tuto ou réglage','Mémo','Formation'].map(t=>`<option${f.t===t?' selected':''}>${t}</option>`).join('')}</select></label>
+ <label>Contenu<textarea id="fc" rows="4" required maxlength="5000">${esc(f.c)}</textarea></label><label>Quoi faire, une étape par ligne<textarea id="ffs" rows="3" maxlength="3000">${esc((f.f||[]).join('\n'))}</textarea></label><label>Lien<input id="fl" type="url" placeholder="https://" value="${esc(f.l)}"></label><button class="go">Enregistrer</button></form>`;if(!$('dlg').open)$('dlg').showModal()}
+const read=()=>({...draft,n:$('fn').value.trim(),b:$('fb').value,t:$('fty').value,c:$('fc').value.trim(),f:$('ffs').value.split('\n').map(x=>x.trim()).filter(Boolean),l:$('fl').value.trim()});
+async function flush(id){if(busy[id]||!pend[id])return;if(!col||!loaded){warn("L'enregistrement n'est pas disponible pour l'instant. Tes changements restent affichés, mais seront perdus en fermant la page.");return}
+ busy[id]=1;const p=pend[id];try{await col.doc(id).set({s:p.s||'t',n:p.n||''});if(pend[id]===p)delete pend[id]}catch{warn("Un changement n'a pas pu être enregistré. Vérifie ta connexion, puis modifie-le de nouveau.");busy[id]=0;return}busy[id]=0;if(pend[id])flush(id)}
+function save(id,o,wait){st[id]={...st[id],...o};pend[id]={...st[id]};clearTimeout(tm[id]);tm[id]=setTimeout(()=>flush(id),wait||0)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o)show(d.o);else if('x'in d)$('dlg').close();else if(d.c!==undefined)copy(d.c);
+ else if('p'in d)copy($('pt').textContent);else if('a'in d)copy(ask(get(open)));else if('e'in d)form(get(open));
+ else if('del'in d){if(d.del!=='1'){b.dataset.del='1';b.textContent='Confirmer la suppression';return}if(!perso)return warn("Suppression impossible pour l'instant.");const id=open;try{await perso.doc(id).delete();P=P.filter(f=>f.id!==id);$('dlg').close();nav();draw();say('Fiche supprimée')}catch{say('Suppression refusée, réessaie')}}
+ else if(b.id==='add')form();else if(b.id==='fr'){rep=!rep;b.setAttribute('aria-pressed',rep);draw()}});
+document.addEventListener('change',e=>{const id=e.target.dataset.s;if(id){save(id,{s:e.target.value});const inD=!!e.target.closest('dialog');const y=scrollY;draw();scrollTo(0,y);if(inD)e.target.className=e.target.value==='a'?'ok':'';else $('c-'+id)?.focus({preventScroll:true})}else if(['ft','fs'].includes(e.target.id))draw()});
+const vals=()=>Object.fromEntries([...document.querySelectorAll('[data-k]')].map(x=>[x.dataset.k,x.value]));
+document.addEventListener('input',e=>{if(e.target.id==='q')draw();else if(e.target.id==='note')save(open,{n:e.target.value},700);else if(e.target.dataset.k)$('pt').textContent=fill(get(open),vals())});
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='sf'){const k=$('sk').value.trim();try{if(k)localStorage.setItem(CLE,k)}catch{}if(!key()){$('se').textContent="Colle d'abord ta clé.";return}L.sync=1;lsSave();$('dlg').close();return syncNow()}const f=read(),id=f.id||'perso-'+Date.now().toString(36);if(!f.n||!f.c)return say('Ajoute un nom et un contenu');if(!perso)return say("Enregistrement indisponible, réessaie dans un instant");
+ const doc={n:f.n,b:f.b,t:f.t,c:f.c,f:f.f,l:f.l};try{await perso.doc(id).set(doc);P=[{...doc,id,mine:1},...P.filter(x=>x.id!==id)];$('dlg').close();nav();draw();say('Fiche enregistrée')}catch{say("L'enregistrement a échoué, réessaie")}});
+$('dlg').addEventListener('close',()=>{open=null;draft=null});
+addEventListener('hashchange',route);
+/* Enregistrement : navigateur, plus synchro facultative dans le dépôt privé donnees-outils (même clé que les autres outils). */
+const LS='boite-a-outils-v1',CLE='nuage-github-cle',URLF='https://api.github.com/repos/fatheyze/donnees-outils/contents/boite-a-outils.json';
+let L={st:{},perso:{},sync:0},cb={},sync1=0,again=0,ts;
+const lsRead=()=>{try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x)L={st:x.st||{},perso:x.perso||{},sync:x.sync||0}}catch{}},lsSave=()=>localStorage.setItem(LS,JSON.stringify(L)),
+key=()=>{try{return(localStorage.getItem(CLE)||'').trim()}catch{return''}},
+fire=()=>{for(const k in cb)cb[k]({metadata:{fromCache:false},docs:Object.entries(L[k]).filter(([,d])=>!d.x).map(([id,d])=>({id,data:()=>d}))})},
+part=k=>({onSnapshot(f){cb[k]=f},doc:id=>({async set(d){lsRead();L[k][id]={...d,m:Date.now()};lsSave();fire();plan()},async delete(){lsRead();L[k][id]={x:1,m:Date.now()};lsSave();fire();plan()}})}),
+plan=()=>{if(L.sync&&key()){clearTimeout(ts);ts=setTimeout(syncNow,1500)}},
+enc=s=>{let o='';for(const c of new TextEncoder().encode(s))o+=String.fromCharCode(c);return btoa(o)},dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0))),
+data=o=>JSON.stringify(['st','perso'].map(k=>Object.keys(o[k]||{}).sort().map(i=>[i,o[k][i].m||0])));
+const etat=(t)=>{$('sy').textContent=t;const e=$('se');if(e)e.textContent=t};
+async function syncNow(){if(!L.sync||!key())return;if(sync1){again=1;return}sync1=1;etat('Synchronisation…');
+ try{const H={Authorization:'Bearer '+key(),Accept:'application/vnd.github+json'};let ok=0;
+  for(let n=0;n<3&&!ok;n++){const r=await fetch(URLF+'?t='+Date.now(),{headers:H,cache:'no-store'});let sha,d={};
+   if(r.status===200){const j=await r.json();sha=j.sha;d=JSON.parse(dec(j.content))}else if(r.status!==404)throw r.status;
+   lsRead();for(const k of['st','perso'])for(const[i,v]of Object.entries(d[k]||{}))if((v.m||0)>(L[k][i]?.m||0))L[k][i]=v;lsSave();fire();
+   if(sha&&data(d)===data(L)){ok=1;break}
+   const p=await fetch(URLF,{method:'PUT',headers:H,body:JSON.stringify({message:'Boîte à outils : mise à jour',content:enc(JSON.stringify({st:L.st,perso:L.perso})),...(sha?{sha}:{})})});
+   if(p.ok)ok=1;else if(p.status!==409&&p.status!==422)throw p.status}
+  if(!ok)throw 409;etat('Synchronisé')}
+ catch(e){etat('Synchro en échec');warn(e===401?'GitHub refuse la clé : elle a expiré ou a été mal copiée. Tes changements restent sur cet appareil.':e===403||e===404?"Cette clé n'a pas accès au dépôt donnees-outils. Tes changements restent sur cet appareil.":'Synchronisation impossible pour le moment. Tes changements restent sur cet appareil.')}
+ finally{sync1=0;if(again){again=0;syncNow()}}}
+function syncBox(){open=null;draft=null;$('dlg').innerHTML=`<div class="top"><h2 id="dt">Synchroniser mes appareils</h2><button data-x>Fermer</button></div><form class="d" id="sf"><p>Tes statuts, notes et fiches ajoutées sont enregistrés dans ce navigateur. Avec ta clé GitHub, tu les retrouves sur tes autres appareils. Ils sont rangés dans ton dépôt privé donnees-outils.</p><p>${key()?'Une clé est déjà enregistrée dans ce navigateur par tes autres outils. Laisse la case vide pour la garder.':'Colle la même clé que pour tes autres outils.'}</p><label>Clé GitHub<input id="sk" type="password" autocomplete="off" placeholder="github_pat_…"></label><div class="act"><button class="go">${L.sync?'Synchroniser maintenant':'Activer'}</button>${L.sync?'<button type="button" id="soff">Arrêter sur cet appareil</button>':''}</div><p id="se" role="status"></p></form>`;$('dlg').showModal()}
+document.addEventListener('click',e=>{if(e.target.id==='sy')syncBox();if(e.target.id==='soff'){L.sync=0;lsSave();etat('Synchroniser');$('dlg').close();say('Synchronisation arrêtée')}});
+function store(){lsRead();try{lsSave()}catch{return warn("Ce navigateur bloque l'enregistrement : tes changements seront perdus en fermant la page.")}
+ col=part('st');perso=part('perso');const refresh=()=>{if(document.activeElement?.dataset?.s)return;const y=scrollY;nav();draw();scrollTo(0,y)};
+ col.onSnapshot(s=>{const n={};s.docs.forEach(d=>n[d.id]=d.data());st={...n,...pend};loaded=true;const nt=$('note');if(nt&&open&&document.activeElement!==nt&&!pend[open])nt.value=st[open]?.n||'';refresh()});
+ perso.onSnapshot(s=>{P=s.docs.map(d=>{const x=d.data();return{...x,id:d.id,mine:1,f:Array.isArray(x.f)?x.f:[]}});refresh()});
+ fire();syncNow();addEventListener('storage',e=>{if(e.key===LS){lsRead();fire()}});addEventListener('pagehide',()=>{for(const i in pend)L.st[i]={s:pend[i].s||'t',n:pend[i].n||'',m:Date.now()};try{lsSave()}catch{}})}
+async function start(h={}){try{const r=await fetch('fiches.json');if(!r.ok)throw 0;F=await r.json()}catch{$('nb').textContent='Les fiches ne se chargent pas. Recharge la page.';return}
+ $('q').value=h.q||'';$('ft').value=h.t||'';$('fs').value=h.s||'';rep=!!h.rep;$('fr').setAttribute('aria-pressed',rep);pend=h.pend||{};st={...pend};route();if(h.draft)form(h.draft);else if(h.open)show(h.open,h.v);store()}
+start();
+}
+</script></body></html>
