@@ -58,8 +58,8 @@ label{display:grid;gap:4px;font-size:15px}
 @media(max-width:900px){#nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){#nav{grid-template-columns:repeat(2,minmax(0,1fr))}#nav a{padding:8px 10px;font-size:15px}.d.two{grid-template-columns:minmax(0,1fr)}#nb{flex-basis:100%}}
 </style></head><body>
-<header><div class="w"><h1>Ma boîte à outils IA</h1><p>Des outils et astuces repérés sur Instagram, rangé par besoin. Ouvre une fiche pour savoir quoi faire.</p>
-<input id="q" type="search" placeholder="Chercher : voix, batterie, quiz, Canva…" aria-label="Chercher dans les fiches">
+<header><div class="w"><h1>Ma boîte à outils IA</h1><p>Des outils et astuces repérés sur Instagram, rangés par besoin. Ouvre une fiche pour savoir quoi faire.</p>
+<input id="q" type="search" placeholder="Chercher : voix, batterie, PDF, anglais…" aria-label="Chercher dans les fiches">
 <nav id="nav" aria-label="Besoins"></nav></div></header>
 <main class="w"><p id="msg" role="status" hidden></p>
 <div class="bar"><span id="nb" aria-live="polite">Chargement des fiches…</span>
@@ -72,7 +72,7 @@ label{display:grid;gap:4px;font-size:15px}
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
 low=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),
-B=[['creer','Créer du contenu'],['apprendre','Apprendre et réviser'],['claude','Mieux utiliser Claude'],['choisir-ia','Choisir une IA'],['web-pc','Web, PC et réseau'],['proteger','Protéger mes données'],['iphone','Régler mon iPhone'],['travail','Travail et business'],['automatiser','Créer des applis et automatiser']],
+B=[['creer','Créer du contenu'],['apprendre','Apprendre et réviser'],['claude','Mieux utiliser Claude'],['choisir-ia','Choisir une IA'],['fichiers','Fichiers et PDF'],['web-pc','Web, PC et réseau'],['proteger','Protéger mes données'],['iphone','Régler mon iPhone'],['travail','Travail et business'],['automatiser','Créer des applis et automatiser']],
 S={t:'À tester',a:'Adopté',n:'Écarté'};
 let F=[],P=[],st={},cur='',rep=false,open=null,draft=null,col=null,perso=null,loaded=false,tm={},pend={},busy={};
 const all=()=>[...P,...F],get=i=>all().find(f=>f.id===i),stat=i=>st[i]?.s||'t',safe=u=>/^https?:\/\//.test(u||'')?u:'';
@@ -80,7 +80,7 @@ const say=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tm._
 const warn=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 async function copy(t){try{await navigator.clipboard.writeText(t);say('Copié')}catch{say('Copie refusée : sélectionne le texte à la main')}}
 function match(){const w=low($('q').value).split(/\s+/).filter(Boolean),t=$('ft').value,s=$('fs').value;
- return all().filter(f=>(!cur||f.b===cur)&&(!t||f.t===t)&&(!s||stat(f.id)===s)&&(!rep||f.r)&&w.every(x=>low([f.n,f.c,f.r,f.t,f.b,f.f.join(' '),st[f.id]?.n].join(' ')).includes(x)))}
+ return all().filter(f=>(!cur||f.b===cur)&&(!t||f.t===t)&&(!s||stat(f.id)===s)&&(!rep||f.r)&&w.every(x=>low([f.n,f.l,f.c,f.r,f.t,f.b,f.f.join(' '),st[f.id]?.n].join(' ')).includes(x)))}
 const sel=(id,x)=>`<select id="${x}${esc(id)}" data-s="${esc(id)}" class="${stat(id)==='a'?'ok':''}" aria-label="Statut">${Object.entries(S).map(([k,v])=>`<option value="${k}"${stat(id)===k?' selected':''}>${v}</option>`).join('')}</select>`;
 const dl=u=>/\.py$/.test(u||'')?' download':'';
 const card=f=>`<article data-id="${esc(f.id)}" class="${stat(f.id)==='n'?'no':''}"><div class="m">${esc(f.t)}${f.r?' · remplace '+esc(f.r):''}${f.i?' · incomplet':''}</div><h3><button data-o="${esc(f.id)}">${esc(f.n)}</button></h3><p>${esc(f.c)}</p>${f.v?`<div class="m"><b>Prudence :</b> ${esc(f.v)}</div>`:''}${f.e?`<div class="m"><b>${esc(f.e)}</b></div>`:''}<div class="act"><button class="go" data-o="${esc(f.id)}">Quoi faire</button>${safe(f.l)?`<a class="btn" href="${esc(f.l)}" ${dl(f.l)} target="_blank" rel="noopener">${dl(f.l)?'Télécharger':'Ouvrir'}</a>`:''}${sel(f.id,'c-')}</div></article>`;
@@ -94,7 +94,7 @@ function ask(f){return `Aide-moi à utiliser cette fiche de ma boîte à outils 
 function show(id,v={}){const f=get(id);if(!f)return;open=id;draft=null;const sl=slots(f),im=(f.s||[]);
  $('dlg').innerHTML=`<div class="top"><div><div class="m">${esc(f.b)} · ${esc(f.t)}</div><h2 id="dt">${esc(f.n)}</h2></div><button data-x>Fermer</button></div><div class="d ${im.length?'two':''}"><div class="col">
  ${f.v?`<p class="warn"><b>Prudence :</b> ${esc(f.v)}</p>`:''}${f.e?`<p class="warn">${esc(f.e)}</p>`:''}
- <div><h4>${f.t==='Prompt'?'Le prompt':im.length?"Ce que dit l'image":'Contenu'}</h4>${sl.length?`<div class="col">${sl.map((k,i)=>`<label>${esc(k[0].toUpperCase()+k.slice(1))}<textarea id="slot${i}" data-k="${esc(k)}" rows="1">${esc(v[k]||'')}</textarea></label>`).join('')}</div>`:''}<p class="txt" id="pt" style="margin-top:8px">${esc(fill(f,v))}</p>${f.t==='Prompt'?'<button class="go" data-p style="margin-top:10px">Copier le prompt</button>':''}</div>
+ <div><h4>${f.t==='Prompt'?'Le prompt':im.length?"Contenu":'Contenu'}</h4>${sl.length?`<div class="col">${sl.map((k,i)=>`<label>${esc(k[0].toUpperCase()+k.slice(1))}<textarea id="slot${i}" data-k="${esc(k)}" rows="1">${esc(v[k]||'')}</textarea></label>`).join('')}</div>`:''}<p class="txt" id="pt" style="margin-top:8px">${esc(fill(f,v))}</p>${f.t==='Prompt'?'<button class="go" data-p style="margin-top:10px">Copier le prompt</button>':''}</div>
  ${f.f.length?`<div><h4>Ce que tu fais</h4><ol>${f.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}
  ${f.cp?.length?`<div><h4>À copier</h4>${f.cp.map(x=>`<div class="cp"><code>${esc(x)}</code><button data-c="${esc(x)}">Copier</button></div>`).join('')}</div>`:''}
  ${f.i?`<p class="warn"><b>Incomplet :</b> ${esc(f.i)}</p>`:''}
